@@ -1,0 +1,20 @@
+WHISTLEGUARD — PII PROTECTED DATA
+Case: WB-2026-002
+
+REDACTED COMPLAINT
+==================
+I work in the procurement department and want to report a possible conflict of interest.
+
+On 12 August 2026, purchase order PO-4821 was approved for ₹8,40,000 for office equipment from BrightLine Supplies. I noticed that the supplier appears to have been selected without the usual three-quote process.
+
+The approving manager, Rahul Sharma, told the team that the supplier was already "pre-approved" and that there was no need to obtain additional quotations.
+
+I later noticed that a similar purchase, PO-4798, was made from the same supplier for ₹6,75,000.
+
+I do not know whether Rahul has any personal relationship with the supplier, but I believe the procurement process should be reviewed.
+
+Please investigate.
+
+PII CATEGORIES DETECTED
+========================
+None detected

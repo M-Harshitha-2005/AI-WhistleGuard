@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+sqlalchemy
+pydantic
+python-docx
+pypdf
+pandas
+openpyxl
+pillow
+
+google-genai

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ case.case_id }} — Investigation{% endblock %}
+{% block breadcrumb %}Cases / {{ case.case_id }}{% endblock %}
+{% block content %}
+<section class="page">
+<div class="case-header"><div><div class="eyebrow">CASE {{ case.case_id }}</div><h1 class="page-title">{{ case.title }}</h1><span class="status amber">{{ case.status }}</span></div><form action="/case/{{ case.case_id }}/analyze" method="post"><button class="btn primary">Run AI investigation →</button></form><a class="btn" href="/case/{{ case.case_id }}/report">Export report</a><a class="btn" href="/case/{{ case.case_id }}/audit">Audit trail</a></div>
+
+<div class="metric-grid">
+<div class="metric"><small>CLAIMS</small><strong>{{ case.claims|length }}</strong></div>
+<div class="metric"><small>EVIDENCE</small><strong>{{ case.evidence|length }}</strong></div>
+<div class="metric"><small>MESSAGES</small><strong>{{ case.messages|length }}</strong></div>
+<div class="metric"><small>ANALYSES</small><strong>{{ case.analyses|length }}</strong></div>
+</div>
+
+<div class="two-col">
+<div class="panel"><div class="panel-head"><div><div class="eyebrow">REPORT</div><h2>Protected complaint</h2></div></div><div class="content-pad"><p class="quote">{{ case.complaint.redacted_text }}</p>{% if case.complaint.pii_found %}<div class="privacy-box"><strong>PII protected</strong><p>Detected: {{ case.complaint.pii_found }}</p></div>{% endif %}</div></div>
+
+<div class="panel ai-panel">
+<div class="panel-head"><div><div class="eyebrow">AI INVESTIGATION</div><h2>Case conclusion</h2></div><span class="ai-badge">MULTIMODAL</span></div>
+<div class="content-pad">
+{% set ai = namespace(item=None) %}
+{% for a in case.analyses %}{% if a.category == "GEMINI CASE CONCLUSION" %}{% set ai.item = a %}{% endif %}{% endfor %}
+{% if ai.item and ai.item.structured_json %}
+{% set d = ai.item.structured_json|from_json %}
+{% if d.error %}
+<div class="ai-conclusion ai-unavailable">
+<div class="conclusion-line"><div><small>AI SERVICE</small><h3>Temporarily unavailable</h3></div><strong class="confidence">RETRY</strong></div>
+<p class="ai-summary">{{ d.summary }}</p>
+<div class="ai-section"><small>WHAT HAPPENED</small><div class="ai-item gap"><span class="relation inconclusive">SAFE</span><div><strong>Your evidence was preserved. WhistleGuard did not invent a conclusion while Gemini was unavailable.</strong></div></div></div>
+<div class="ai-section"><small>NEXT STEP</small><ol class="next-steps"><li>Wait briefly and press <strong>Run AI investigation</strong> again.</li></ol></div>
+</div>
+{% else %}
+<div class="ai-conclusion">
+<div class="conclusion-line"><div><small>DECISION</small><h3>{{ d.conclusion }}</h3></div><strong class="confidence">{{ (d.confidence*100)|round|int }}%</strong></div>
+<p class="ai-summary">{{ d.summary }}</p>
+
+{% if d.findings %}<div class="ai-section"><small>FINDINGS</small>{% for f in d.findings %}<div class="ai-item"><span class="relation {{ f.relation|lower }}">{{ f.relation }}</span><div><strong>{{ f.statement }}</strong>{% if f.sources %}<span class="source-ref">{{ f.sources|join(" · ") }}</span>{% endif %}</div></div>{% endfor %}</div>{% endif %}
+
+{% if d.contradictions %}<div class="ai-section"><small>CONTRADICTIONS</small>{% for f in d.contradictions %}<div class="ai-item contradiction"><span class="relation contradicted">CONFLICT</span><div><strong>{{ f.statement }}</strong>{% if f.sources %}<span class="source-ref">{{ f.sources|join(" · ") }}</span>{% endif %}</div></div>{% endfor %}</div>{% endif %}
+
+{% if d.evidence_gaps %}<div class="ai-section"><small>EVIDENCE GAPS</small>{% for f in d.evidence_gaps %}<div class="ai-item gap"><span class="relation inconclusive">GAP</span><div><strong>{{ f.statement }}</strong>{% if f.sources %}<span class="source-ref">{{ f.sources|join(" · ") }}</span>{% endif %}</div></div>{% endfor %}</div>{% endif %}
+
+{% if d.next_steps %}<div class="ai-section"><small>NEXT VERIFICATION</small><ol class="next-steps">{% for step in d.next_steps %}<li>{{ step }}</li>{% endfor %}</ol></div>{% endif %}
+</div>
+{% endif %}
+{% else %}
+<div class="ai-empty"><div class="ai-empty-mark">AI</div><h3>Investigation not completed</h3><p>Run the AI investigation to inspect uploaded media and compare it with the reported claims.</p></div>
+{% endif %}
+</div></div></div>
+
+<div class="panel" style="margin-bottom:1rem"><div class="panel-head"><div><div class="eyebrow">INVESTIGATOR ASSIST</div><h2>Ask AI about this case</h2></div></div><div class="content-pad"><form action="/case/{{ case.case_id }}/ask-ai" method="post" class="message-form"><input name="question" required maxlength="500" placeholder="e.g. What evidence supports the transaction change?"><button class="btn primary">Ask AI</button></form>{% for a in case.analyses|reverse %}{% if a.category == "AI QUESTION" %}<div class="message"><small>AI answer · {{ a.created_at.strftime('%d %b %Y %H:%M') }}</small><p>{{ a.result }}</p></div>{% endif %}{% endfor %}</div></div>
+
+<div class="two-col">
+<div class="panel"><div class="panel-head"><div><div class="eyebrow">CLAIMS</div><h2>Reported claims</h2></div></div>
+{% for c in case.claims %}{% if c.text|length > 20 %}<div class="claim"><div class="claim-status gray-dot"></div><div class="claim-main"><strong>{{ c.text }}</strong><small>{{ c.claim_type }}{% if c.evidence_links %}<br>Evidence: {% for link in c.evidence_links %}{{ link.evidence.filename }}{% if not loop.last %} · {% endif %}{% endfor %}{% endif %}</small></div><span class="tag gray-tag">{{ c.status }}</span></div>{% endif %}{% else %}<div class="empty">Claims appear after analysis.</div>{% endfor %}
+</div>
+
+<div class="panel"><div class="panel-head"><div><div class="eyebrow">MEDIA</div><h2>Evidence</h2></div></div>
+{% for e in case.evidence %}<div class="claim"><div class="claim-main"><strong>{{ e.filename }}</strong><small>{{ e.media_type|upper }} · {{ e.analysis_summary }}{% if e.sha256 %}<br>SHA-256: {{ e.sha256[:16] }}…{% endif %}</small></div><a class="subtle-link" href="/evidence/{{ e.id }}/file">Open</a></div>{% else %}<div class="empty">No evidence uploaded.</div>{% endfor %}
+</div></div>
+
+<div class="panel"><div class="panel-head"><div><div class="eyebrow">TIMELINE</div><h2>Evidence sequence</h2></div></div><div class="content-pad">{% for e in case.events %}<div class="timeline-line"><span>{{ e.event_date }}</span><div><strong>{{ e.description }}</strong><small>{{ e.source }}</small></div></div>{% else %}<div class="empty">Timeline is generated by analysis.</div>{% endfor %}</div></div>
+
+<div class="panel" id="messages"><div class="panel-head"><div><div class="eyebrow">ANONYMOUS COMMUNICATION</div><h2>Case messages</h2></div></div><div class="content-pad">{% for m in case.messages %}<div class="message"><small>{{ m.sender }} · {{ m.created_at.strftime('%d %b %Y %H:%M') }}</small><p>{{ m.body }}</p></div>{% else %}<div class="empty">No messages yet.</div>{% endfor %}<form action="/case/{{ case.case_id }}/message" method="post" class="message-form"><input name="body" required placeholder="Ask the reporter for clarification..."><button class="btn primary">Send</button></form></div></div>
+</section>
+{% endblock %}

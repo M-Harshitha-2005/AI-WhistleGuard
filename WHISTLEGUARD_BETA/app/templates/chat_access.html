@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Anonymous Chat{% endblock %}
+{% block content %}<section class="page chat-access"><div class="chat-intro"><div class="eyebrow">PRIVATE CASE CHANNEL</div><h1 class="page-title">Continue a conversation</h1><p class="muted">No login or signup. Use the Case ID and anonymous access code you received after submitting your report.</p></div>
+{% if request.query_params.get('error') %}<div class="error-box">The Case ID or access code is not valid.</div>{% endif %}
+<form class="panel access-form" action="/chat" method="post"><label>Case ID<input name="case_id" required placeholder="WB-2026-003"></label><label>Anonymous access code<input name="access_code" required placeholder="Private access code"></label><button class="btn primary">Enter secure channel →</button></form></section>{% endblock %}

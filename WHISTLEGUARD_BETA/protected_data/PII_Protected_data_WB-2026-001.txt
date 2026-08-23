@@ -1,0 +1,14 @@
+WHISTLEGUARD — PII PROTECTED DATA
+Case: WB-2026-001
+
+REDACTED COMPLAINT
+==================
+I am [NAME REDACTED] from the Finance department. My employee ID is [EMPLOYEE ID REDACTED]. I noticed that several sales transactions were modified after the monthly accounts were closed.
+
+On 15 March 2026, transaction TX12345 originally showed an amount of ₹3,20,000, but it later appeared as ₹5,00,000. My manager, Arjun Mehta, told our team that the changes were required to "correct reporting numbers."
+
+I believe some sales figures may have been deliberately changed to improve the monthly performance numbers. I noticed similar changes in two other transactions. Please investigate this.
+
+PII CATEGORIES DETECTED
+========================
+EMPLOYEE ID, NAME

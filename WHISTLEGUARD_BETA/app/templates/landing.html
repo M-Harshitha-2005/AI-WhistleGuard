@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}AI WhistleGuard — Anonymous Reporting{% endblock %}
+{% block content %}
+<section class="landing">
+  <div class="eyebrow"><span class="pulse"></span> SECURE ANONYMOUS REPORTING</div>
+  <h1>Speak up.<br><em>Stay protected.</em></h1>
+  <p class="hero-copy">A privacy-first whistleblowing platform that helps organizations investigate misconduct without exposing the reporter's identity.</p>
+  <div class="hero-actions">
+    <a class="btn primary large" href="/report">Submit anonymous report <span>→</span></a>
+    <a class="btn ghost large" href="/case/WB-2026-001">Track a case</a>
+  </div>
+  <div class="trust-row">
+    <span>Identity separated</span><i></i><span>PII protected</span><i></i><span>Human-reviewed</span><i></i><span>Evidence-linked</span>
+  </div>
+  <div class="feature-grid">
+    <div class="feature"><div class="feature-icon">◇</div><h3>Identity protection</h3><p>PII is detected and redacted before a complaint reaches investigators.</p></div>
+    <div class="feature"><div class="feature-icon">⌁</div><h3>Evidence intelligence</h3><p>Claims are linked to documents, sources, timelines and verification gaps.</p></div>
+    <div class="feature"><div class="feature-icon">◎</div><h3>Responsible AI</h3><p>AI analyzes evidence. A human investigator makes the final decision.</p></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Submit Report — AI WhistleGuard{% endblock %}
+{% block breadcrumb %}Whistleblower / New Report{% endblock %}
+{% block content %}
+<section class="page narrow">
+  <div class="eyebrow"><span class="pulse"></span> ANONYMOUS REPORT</div>
+  <h1 class="page-title">Tell us what happened.</h1>
+  <p class="muted lead">You do not need to identify yourself. Describe the incident in your own words. WhistleGuard will structure the report and protect identifying information.</p>
+  <div class="steps"><span class="active">01 Report</span><span>02 Protect</span><span>03 Evidence</span><span>04 Submit</span></div>
+  <form action="/report" method="post" enctype="multipart/form-data" class="panel report-form">
+    <label>What happened?</label>
+    <textarea name="complaint" required placeholder="Describe the incident, what you observed, approximate dates, people involved, or any other relevant information..."></textarea>
+    <div class="privacy-box"><span class="shield">◇</span><div><strong>Privacy check</strong><p>Our system will detect names, employee IDs, phone numbers and other PII before the complaint is shown to an investigator.</p></div></div>
+    <label>Supporting evidence <span class="optional">Optional</span></label>
+    <label class="dropzone"><input type="file" multiple name="evidence" accept=".pdf,.png,.jpg,.jpeg,.csv,.txt"><span class="upload-icon">↑</span><strong>Drop a document here</strong><small>PDF, image, CSV or text · Max 10 MB</small></label>
+    <button class="btn primary full" type="submit">Protect & submit report <span>→</span></button>
+    <p class="form-foot">By continuing, your identity is not required to submit this report.</p>
+  <p class="upload-note">You can select multiple evidence files in one submission.</p></form>
+</section>
+{% endblock %}
