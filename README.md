@@ -200,7 +200,7 @@ It can identify:
 
 ---
 
-## 🧠 6. AI Investigation Workflow
+## 6. AI Investigation Workflow
 The system transforms unstructured information into structured investigation intelligence.
 
 ```
