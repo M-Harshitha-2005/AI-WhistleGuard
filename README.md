@@ -1,4 +1,4 @@
-# 🛡️ AI WhistleGuard
+# AI WhistleGuard
 
 ### Anonymous Whistleblowing & Evidence Integrity Platform
 
@@ -11,28 +11,28 @@
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
 **AI WhistleGuard** is a privacy-focused investigation platform designed to help organizations process anonymous workplace misconduct reports and analyze submitted evidence.
 
 The platform combines:
 
-- 🔐 Anonymous case access
-- 🛡️ PII detection and redaction
-- 👤 Identity protection
-- 📂 Multimodal evidence analysis
-- 🔎 Evidence integrity analysis
-- 🤖 AI-assisted investigation
-- ⚠️ Contradiction detection
-- 🧩 Evidence-gap detection
-- 📋 Investigation summaries
-- 👨‍💼 Human-in-the-loop decision making
+- Anonymous case access
+- PII detection and redaction
+- Identity protection
+- Multimodal evidence analysis
+- Evidence integrity analysis
+- AI-assisted investigation
+- Contradiction detection
+- Evidence-gap detection
+- Investigation summaries
+- Human-in-the-loop decision making
 
 > **Important:** AI WhistleGuard assists investigators. It does **not** autonomously decide whether a person is guilty. The final decision always remains with an authorized human investigator.
 
 ---
 
-## 🎯 Problem Statement
+## Problem Statement
 
 Organizations receive workplace misconduct complaints containing sensitive information such as:
 
@@ -61,15 +61,15 @@ This process can be time-consuming, and important information may be overlooked.
 > **Protect the whistleblower while transforming messy complaints and evidence into structured investigation intelligence.**
 
 ---
-## 💡 Proposed Solution
+## Proposed Solution
 
 AI WhistleGuard is an AI-powered platform for anonymous reporting and secure evidence analysis. It protects reporter identity using PII detection and redaction, analyzes complaints and evidence using Gemini AI, detects supporting evidence, contradictions, and evidence gaps, and provides findings through an investigator dashboard. The final decision always remains with a human investigator, ensuring privacy, evidence integrity, and responsible AI.
 
 ---
 
-# ✨ Key Features
+# Key Features
 
-## 🔐 1. Anonymous Reporting
+## 1. Anonymous Reporting
 
 The whistleblower can submit a complaint without directly exposing their identity.
 
@@ -83,7 +83,7 @@ The whistleblower can submit a complaint without directly exposing their identit
 
 ---
 
-## 🔒 2. Privacy & Security
+## 2. Privacy & Security
 
 The platform protects sensitive reporter information.
 
@@ -121,7 +121,7 @@ My employee ID is [REDACTED].
 
 ---
 
-## 🤖 3. Generative AI
+## 3. Generative AI
 
 **Gemini** acts as the main AI engine.
 
@@ -141,42 +141,33 @@ It helps with:
 
 ---
 
-## 📂 4. Multimodal Evidence Processing
+## 4. Multimodal Evidence Processing
 
 AI WhistleGuard supports different evidence types:
 
-| Evidence Type | Processing |
-|---|---|
-| 📄 PDF | PDF text extraction |
-| 📄 DOCX | Word document extraction |
-| 📊 CSV | Structured data processing |
-| 📊 Excel | Spreadsheet processing |
-| 🖼️ Image | Multimodal AI analysis |
+| Evidence Type | Processing                 |
+| ------------- | -------------------------- |
+| PDF           | PDF text extraction        |
+| DOCX          | Word document extraction   |
+| CSV           | Structured data processing |
+| Excel         | Spreadsheet processing     |
+| Image         | Multimodal AI analysis     |
+
 
 ### PDF
-
 PDF text is extracted and prepared for analysis.
-
 ### DOCX
-
 Word document content is extracted for investigation.
-
 ### CSV / Excel
-
 Structured records are processed for evidence analysis.
-
 ### Images
-
 Images can be analyzed using Gemini's multimodal capabilities.
 
 ---
 
-## 🔎 5. Evidence Intelligence
-
+## 5. Evidence Intelligence
 The system analyzes the relationship between complaints, claims, and evidence.
-
 It can identify:
-
 - Supporting evidence
 - Contradicting evidence
 - Unverified claims
@@ -184,52 +175,35 @@ It can identify:
 - Source files
 - Confidence
 - Suggested next verification steps
-
 ### Example
-
 **Claim**
-
 > "The financial transaction was modified."
-
 ↓
-
 **Evidence**
-
 - Transaction Report
 - Screenshot
 - Email
-
 ↓
-
 **AI Analysis**
-
 **Transaction modification → Supported**
-
+  
 ---
 
 **Second Claim**
-
 > "The manager performed the modification."
-
 ↓
-
 **AI Analysis**
-
 **Manager involvement → Unverified**
-
 ↓
-
 **Evidence Gap**
-
 > Direct audit-log evidence is required.
 
 ---
 
 ## 🧠 6. AI Investigation Workflow
-
 The system transforms unstructured information into structured investigation intelligence.
 
-```text
+```
 Messy Complaint
       +
 Multiple Evidence Files
@@ -251,25 +225,25 @@ The investigator can then review the AI-generated findings.
 
 ---
 
-## ⚖️ 7. Responsible AI
+## 7. Responsible AI
 
 AI WhistleGuard does **not** automatically declare anyone guilty.
 
 Findings can instead be represented as:
 
-- ✅ Supported
-- 🟡 Partially Substantiated
-- ❌ Contradicted
-- ⚪ Unverified
-- 🔎 Evidence Gap
+- Supported
+- Partially Substantiated
+- Contradicted
+- Unverified
+- Evidence Gap
 
 ### Example
 
-❌ **AI should NOT say:**
+**AI should NOT say:**
 
 > "The manager is guilty."
 
-✅ **Instead:**
+**Instead:**
 
 > "The available evidence partially supports the claim, but additional verification is required."
 
@@ -277,7 +251,7 @@ This ensures that important decisions remain under human control.
 
 ---
 
-## 👨‍💼 8. Human-in-the-Loop
+## 8. Human-in-the-Loop
 
 The investigator remains responsible for the final decision.
 
@@ -307,13 +281,13 @@ Investigator Decision
 ```
 ---
 
-# 🔄 Complete Project Pipeline
+# Complete Project Pipeline
 
 <img width="1774" height="887" alt="image" src="https://github.com/user-attachments/assets/d4d08f34-0e96-4ac5-b352-12a03a656d54" />
 
 ---
 
-# 🛠️ Technology Stack
+# Technology Stack
 
 | Technology | Purpose |
 |---|---|
@@ -338,106 +312,84 @@ Investigator Decision
 ### Technology Details
 
 #### Python
-
 **Use in Project:** Handles complaint processing, evidence processing, security functions, database operations, and AI integration.
 
 #### FastAPI
-
 **Use in Project:** Handles complaint submission, case management, evidence uploads, investigation processing, and AI requests.
 
 #### Uvicorn
-
 **Use in Project:** Runs the AI WhistleGuard backend application.
 
 #### HTML / CSS / JavaScript
-
 **Use in Project:** Builds the whistleblower interface, case pages, investigator dashboard, evidence screens, AI analysis pages, and interactions.
 
 #### Gemini API
-
 **Use in Project:** Performs complaint understanding, claim extraction, evidence analysis, contradiction detection, evidence-gap analysis, summaries, and investigator assistance.
-
 > **Gemini = AI Brain**
 
 #### SQLAlchemy
-
 **Use in Project:** Manages database operations for cases, complaints, evidence, messages, investigation results, and audit information.
 
 #### SQLite
-
 **Use in Project:** Stores case, complaint, evidence, investigation, and communication data.
 
 #### PyPDF
-
 **Use in Project:** Processes uploaded PDF evidence before AI analysis.
 
 #### python-docx
-
 **Use in Project:** Extracts text from uploaded DOCX evidence.
 
 #### Pandas
-
 **Use in Project:** Processes CSV and tabular evidence.
 
 #### OpenPyXL
-
 **Use in Project:** Processes XLSX evidence.
 
 #### Pillow
-
 **Use in Project:** Supports image evidence processing.
 
 #### Regex
-
 **Use in Project:** Detects common PII such as:
-
 - Email addresses
 - Phone numbers
 - Employee IDs
 - Other identifiable patterns
 
 #### hashlib
-
 **Use in Project:** Creates SHA-256 hashes for anonymous tokens and evidence integrity verification.
 
 #### secrets
-
 **Use in Project:** Generates anonymous access tokens.
 
 #### Pydantic
-
 **Use in Project:** Validates incoming application and API data.
 
 #### python-multipart
-
 **Use in Project:** Supports complaint and evidence file uploads.
 
 ---
 
-# 🌐 Core Domains
+# Core Domains
 
-## 🤖 Generative AI
+## Generative AI
 
 **Use in Project:**
-
 - Complaint understanding
 - Claim extraction
 - Evidence analysis
 - Investigation summaries
 - Investigator assistance
 
-## 🧠 Multimodal AI
+## Multimodal AI
 
 **Use in Project:**
-
 - Image evidence analysis
 - Document content analysis
 - Combined complaint and evidence understanding
 
-## 🔎 Evidence Intelligence
+## Evidence Intelligence
 
 **Use in Project:**
-
 - Claim-evidence mapping
 - Evidence assessment
 - Contradiction detection
@@ -445,10 +397,9 @@ Investigator Decision
 - Source linking
 - Investigation summaries
 
-## 🔐 Cybersecurity & Privacy
+## Cybersecurity & Privacy
 
 **Use in Project:**
-
 - Anonymous reporting
 - PII detection
 - PII redaction
@@ -457,27 +408,25 @@ Investigator Decision
 - Identity protection
 - Evidence integrity
 
-## ⚖️ Responsible AI
+## Responsible AI
 
 **Use in Project:**
-
 - No automatic guilt
 - Uncertainty handling
 - Evidence-based assessment
 - Misuse safeguards
 - Human approval
 
-## 👨‍💼 Human-in-the-Loop AI
-
+## Human-in-the-Loop AI
 AI assists the investigator while the human remains responsible for reviewing evidence and making the final decision.
 
 ---
 
-# 🔐 Privacy & Security
+# Privacy & Security
 
 ### Anonymous Access
 
-```text
+```
 Whistleblower
       ↓
 Anonymous Case
@@ -491,7 +440,7 @@ Case Access
 
 ### PII Protection
 
-```text
+```
 Complaint
     ↓
 PII Detection
@@ -505,7 +454,7 @@ Investigator
 
 ### Evidence Integrity
 
-```text
+```
 Evidence File
       ↓
 SHA-256 Hash
@@ -515,15 +464,14 @@ Integrity Reference
 
 ---
 
-# 📊 Example Investigation
+# Example Investigation
 
 ### Complaint
-
 > "My manager changed a financial transaction without authorization."
 
 ### Evidence
 
-```text
+```
 transaction_report.csv
 email.pdf
 screenshot.png
@@ -556,9 +504,9 @@ Check system audit logs.
 
 ---
 
-# 👨‍💼 Investigator Workflow
+# Investigator Workflow
 
-```text
+```
 Investigator Dashboard
         ↓
 Select Case
@@ -586,11 +534,11 @@ Final Human Decision
 
 ---
 
-# 💬 Anonymous Communication
+# Anonymous Communication
 
 The platform can support communication between the whistleblower and investigator without directly revealing the reporter's identity.
 
-```text
+```
 Investigator
       ↓
 Anonymous Message
@@ -606,9 +554,9 @@ This allows investigators to request additional information while preserving the
 
 ---
 
-# 📁 Project Structure
+# Project Structure
 
-```text
+```
 WHISTLEGUARD_BETA/
 │
 ├── app/
@@ -652,23 +600,23 @@ WHISTLEGUARD_BETA/
 
 ---
 
-# 🚀 Installation
+# Installation
 
 ## 1. Clone the Repository
 
-```bash
+```
 git clone <your-github-repository-url>
 ```
 
 ## 2. Open the Project
 
-```bash
+```
 cd WHISTLEGUARD_BETA
 ```
 
 ## 3. Create a Virtual Environment
 
-```bash
+```
 python -m venv .venv
 ```
 
@@ -688,13 +636,13 @@ python -m venv .venv
 
 ## 5. Install Dependencies
 
-```bash
+```
 python -m pip install -r requirements.txt
 ```
 
 ---
 
-# 🔑 Gemini API Key
+# Gemini API Key
 
 Set your Gemini API key as an environment variable.
 
@@ -714,37 +662,37 @@ if ($env:GEMINI_API_KEY) {
 }
 ```
 
-> ⚠️ **Security:** Never commit your real Gemini API key to GitHub.
+> **Security:** Never commit your real Gemini API key to GitHub.
 
 ---
 
-# ▶️ Run the Application
+# Run the Application
 
 Start the FastAPI server:
 
-```bash
+```
 python -m uvicorn app.main:app --reload
 ```
 
 ### Application
 
-```text
+```
 http://127.0.0.1:8000
 ```
 
 ### Health Check
 
-```text
+```
 http://127.0.0.1:8000/health
 ```
 
 ---
 
-# 🧪 Demo Workflow
+# Demo Workflow
 
 For a complete demonstration:
 
-```text
+```
 1. Open AI WhistleGuard
         ↓
 2. Submit anonymous complaint
@@ -774,11 +722,11 @@ For a complete demonstration:
 
 ---
 
-# 🏆 Innovation
+# Innovation
 
 AI WhistleGuard combines:
 
-```text
+```
 Anonymous Whistleblowing
           +
 Privacy Protection
@@ -795,9 +743,7 @@ Human Investigation
 ```
 
 Unlike a normal complaint-management system, AI WhistleGuard does more than store complaints.
-
 Unlike a normal chatbot, it connects the complaint with the submitted evidence and highlights:
-
 - Supporting evidence
 - Contradictions
 - Evidence gaps
@@ -806,15 +752,13 @@ Unlike a normal chatbot, it connects the complaint with the submitted evidence a
 
 ---
 
-# 🎯 What AI Actually Solves
-
+# What AI Actually Solves
 The main AI problem is:
-
 > **Converting messy complaints and multiple evidence files into structured, evidence-based investigation intelligence.**
 
 ### AI Pipeline
 
-```text
+```
 Messy Complaint
       ↓
 Claim Extraction
@@ -835,7 +779,7 @@ Verification Suggestions
 The AI therefore reduces the investigator's manual work while keeping the final decision with the human.
 
 ---
-# 🛡️ Responsible AI Statement
+# Responsible AI Statement
 
 AI WhistleGuard is designed as an **investigation-assistance platform**, not an autonomous judgment system.
 
