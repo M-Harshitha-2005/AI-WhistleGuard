@@ -61,32 +61,9 @@ This process can be time-consuming, and important information may be overlooked.
 > **Protect the whistleblower while transforming messy complaints and evidence into structured investigation intelligence.**
 
 ---
-
 ## 💡 Proposed Solution
 
-AI WhistleGuard provides an integrated investigation workflow:
-
-```text
-Anonymous Report
-       ↓
-Privacy Protection
-       ↓
-AI Complaint Analysis
-       ↓
-Evidence Processing
-       ↓
-Evidence Analysis
-       ↓
-Evidence Integrity
-       ↓
-AI Investigation Workflow
-       ↓
-Responsible AI Assessment
-       ↓
-Investigator Dashboard
-       ↓
-Human Final Decision
-```
+AI WhistleGuard is an AI-powered platform for anonymous reporting and secure evidence analysis. It protects reporter identity using PII detection and redaction, analyzes complaints and evidence using Gemini AI, detects supporting evidence, contradictions, and evidence gaps, and provides findings through an investigator dashboard. The final decision always remains with a human investigator, ensuring privacy, evidence integrity, and responsible AI.
 
 ---
 
@@ -328,121 +305,11 @@ Human Review
      ↓
 Investigator Decision
 ```
-
 ---
 
 # 🔄 Complete Project Pipeline
 
-```text
-                         👤 WHISTLEBLOWER
-                                │
-                                ▼
-                  ┌────────────────────────┐
-                  │ 1. ANONYMOUS REPORTING │
-                  │                        │
-                  │ Complaint Submission   │
-                  │ Case ID                │
-                  │ Anonymous Token        │
-                  └───────────┬────────────┘
-                              │
-                              ▼
-                  ┌────────────────────────┐
-                  │ 2. PRIVACY & SECURITY  │
-                  │                        │
-                  │ PII Detection          │
-                  │ PII Redaction          │
-                  │ Token Hashing           │
-                  │ Protected Identity     │
-                  └───────────┬────────────┘
-                              │
-                              ▼
-                  ┌────────────────────────┐
-                  │ 3. AI COMPLAINT        │
-                  │    INTELLIGENCE        │
-                  │                        │
-                  │ Gemini AI              │
-                  │ Claim Extraction       │
-                  │ Claim / Fact Analysis  │
-                  │ Complaint Understanding│
-                  └───────────┬────────────┘
-                              │
-                              ▼
-                       📂 EVIDENCE UPLOAD
-                              │
-                  ┌───────────┼───────────┐
-                  ▼           ▼           ▼
-               📄 PDF      📊 CSV      🖼️ IMAGE
-               DOCX       EXCEL
-                  │           │           │
-                  ▼           ▼           ▼
-               PyPDF      Pandas /     Gemini
-               DOCX       OpenPyXL     Multimodal
-                  └───────────┼───────────┘
-                              │
-                              ▼
-                  ┌────────────────────────┐
-                  │ 4. EVIDENCE ANALYSIS   │
-                  │                        │
-                  │ Evidence Findings      │
-                  │ Source Files            │
-                  │ Confidence              │
-                  └───────────┬────────────┘
-                              │
-                              ▼
-                  ┌────────────────────────┐
-                  │ 5. EVIDENCE INTEGRITY  │
-                  │                        │
-                  │ Claim ↔ Evidence       │
-                  │ Supporting Evidence    │
-                  │ Contradictions         │
-                  │ Evidence Gaps          │
-                  │ Source Provenance      │
-                  └───────────┬────────────┘
-                              │
-                              ▼
-                  ┌────────────────────────┐
-                  │ 6. AI INVESTIGATION    │
-                  │    WORKFLOW             │
-                  │                        │
-                  │ Evidence Assessment    │
-                  │ Investigation Summary   │
-                  │ Confidence              │
-                  │ AI Queries              │
-                  │ Follow-up Questions     │
-                  └───────────┬────────────┘
-                              │
-                              ▼
-                  ┌────────────────────────┐
-                  │ 7. RESPONSIBLE AI      │
-                  │                        │
-                  │ Supported              │
-                  │ Partially Substantiated│
-                  │ Contradicted            │
-                  │ Unverified              │
-                  │ Evidence Gaps           │
-                  │ No Automatic Guilt      │
-                  └───────────┬────────────┘
-                              │
-                              ▼
-                  ┌────────────────────────┐
-                  │ 8. INVESTIGATOR        │
-                  │    DASHBOARD           │
-                  │                        │
-                  │ Claims                 │
-                  │ Evidence               │
-                  │ Findings               │
-                  │ Contradictions         │
-                  │ Evidence Gaps          │
-                  │ Timeline / Case Data   │
-                  │ Audit Trail            │
-                  └───────────┬────────────┘
-                              │
-                              ▼
-                       👨‍💼 HUMAN INVESTIGATOR
-                              │
-                              ▼
-                         FINAL DECISION
-```
+<img width="1774" height="887" alt="image" src="https://github.com/user-attachments/assets/d4d08f34-0e96-4ac5-b352-12a03a656d54" />
 
 ---
 
