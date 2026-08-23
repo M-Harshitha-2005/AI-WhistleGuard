@@ -289,25 +289,20 @@ Investigator Decision
 
 # Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| **Python** | Main application logic and AI processing |
-| **FastAPI** | Backend APIs and application routes |
-| **Uvicorn** | Runs the FastAPI application |
-| **HTML / CSS / JavaScript** | Frontend interface |
-| **Gemini API** | Generative and multimodal AI analysis |
-| **SQLAlchemy** | Relational database operations |
-| **SQLite** | Lightweight relational database |
-| **PyPDF** | PDF text extraction |
-| **python-docx** | DOCX processing |
-| **Pandas** | CSV and structured data processing |
-| **OpenPyXL** | Excel processing |
-| **Pillow** | Image processing |
-| **Regex** | PII pattern detection |
-| **hashlib** | SHA-256 hashing |
-| **secrets** | Secure random token generation |
-| **Pydantic** | API data validation |
-| **python-multipart** | File upload handling |
+| Technology                  | Purpose                             |
+| --------------------------- | ----------------------------------- |
+| **Python**                  | Application logic and AI processing |
+| **FastAPI**                 | Backend APIs                        |
+| **HTML / CSS / JavaScript** | Frontend interface                  |
+| **Gemini API**              | AI and multimodal analysis          |
+| **SQLite**                  | Database management                 |
+| **SQLAlchemy**              | Database operations                 |
+| **Pandas / OpenPyXL**       | CSV and Excel processing            |
+| **PyPDF / python-docx**     | PDF and DOCX processing             |
+| **Pillow**                  | Image processing                    |
+| **Regex**                   | PII detection                       |
+| **hashlib**                 | SHA-256 evidence integrity          |
+
 
 ### Technology Details
 
@@ -316,12 +311,6 @@ Investigator Decision
 
 #### FastAPI
 **Use in Project:** Handles complaint submission, case management, evidence uploads, investigation processing, and AI requests.
-
-#### Uvicorn
-**Use in Project:** Runs the AI WhistleGuard backend application.
-
-#### HTML / CSS / JavaScript
-**Use in Project:** Builds the whistleblower interface, case pages, investigator dashboard, evidence screens, AI analysis pages, and interactions.
 
 #### Gemini API
 **Use in Project:** Performs complaint understanding, claim extraction, evidence analysis, contradiction detection, evidence-gap analysis, summaries, and investigator assistance.
@@ -332,21 +321,6 @@ Investigator Decision
 
 #### SQLite
 **Use in Project:** Stores case, complaint, evidence, investigation, and communication data.
-
-#### PyPDF
-**Use in Project:** Processes uploaded PDF evidence before AI analysis.
-
-#### python-docx
-**Use in Project:** Extracts text from uploaded DOCX evidence.
-
-#### Pandas
-**Use in Project:** Processes CSV and tabular evidence.
-
-#### OpenPyXL
-**Use in Project:** Processes XLSX evidence.
-
-#### Pillow
-**Use in Project:** Supports image evidence processing.
 
 #### Regex
 **Use in Project:** Detects common PII such as:
@@ -360,12 +334,6 @@ Investigator Decision
 
 #### secrets
 **Use in Project:** Generates anonymous access tokens.
-
-#### Pydantic
-**Use in Project:** Validates incoming application and API data.
-
-#### python-multipart
-**Use in Project:** Supports complaint and evidence file uploads.
 
 ---
 
