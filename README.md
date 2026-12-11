@@ -4,11 +4,6 @@
 
 > **Protect the reporter. Preserve the evidence. Let humans decide.**
 
-**Presented by — Tech_Spark**
-
-- **M Harshitha**
-
-
 ---
 
 ## Project Overview
